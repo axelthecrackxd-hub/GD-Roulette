@@ -28,7 +28,7 @@ public:
 	void onYesButton(cocos2d::CCObject*);
 	void onNoButton(cocos2d::CCObject*);
 
-	void keyDown(cocos2d::enumKeyCodes) override {};
+	void keyDown(cocos2d::enumKeyCodes, double) override {};
 
 private:
 	RLConfirmationData m_cli;
