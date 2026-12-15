@@ -9,6 +9,7 @@ void WebRequestQueue::enqueue(Request req)
 
 void WebRequestQueue::flush()
 {
+}
 	static bool hasSlept = false;
 
 	if (m_requests.empty()) return;
