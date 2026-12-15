@@ -55,7 +55,7 @@ bool RLRouletteInfoAlertLayer::init()
 		"Welcome to the <cl>GD Level Roulette settings</c>!\n"
 		"Here you can modify some <cy>settings</c> to your liking.",
 		"chatFont.fnt",
-		.85f, 290.f, { .5f, .5f }, 20.f, false
+		.85f, 290.f, { .5f, .5f }, 20.f, false, 0
 	);
 	infoText->setPosition({ 27.f, 61.f });
 	m_buttonMenu->addChild(infoText);
