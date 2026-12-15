@@ -6,6 +6,8 @@
 
 #include <Geode/binding/GJGameLevel.hpp>
 #include <Geode/binding/TextAlertPopup.hpp>
+#include <Geode/utils/cocos.hpp>
+#include <DS_Dictionary.h>
 
 #include <matjson.hpp>
 
