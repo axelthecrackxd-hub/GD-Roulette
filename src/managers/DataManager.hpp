@@ -111,7 +111,7 @@ namespace DataManager
 
 		void writeGameState(const GameState& value)
 		{
-			static const auto SAVE_DATA_DIR = geode::Mod::get()->getSaveDir();
+			static const std::filesystem::path SAVE_DATA_DIR(geode::Mod::get()->getSaveDir().string());
 
 			std::ofstream saveDataFileIn(SAVE_DATA_DIR / "save_data.bin", std::ios::binary);
 			std::size_t vecSize = value.playedLevels.size();
