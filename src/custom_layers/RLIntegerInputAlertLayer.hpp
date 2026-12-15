@@ -33,7 +33,7 @@ public:
 	void onLeftButton(cocos2d::CCObject*);
 	void onRightButton(cocos2d::CCObject*);
 
-	void keyDown(cocos2d::enumKeyCodes) override;
+    void keyDown(cocos2d::enumKeyCodes, double) override;
 
 	int m_integer;
 
