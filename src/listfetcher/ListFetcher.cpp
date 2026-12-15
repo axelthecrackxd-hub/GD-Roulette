@@ -74,8 +74,8 @@ void ListFetcher::getRandomNormalListLevel(GJDifficulty difficulty, geode::Resul
 {
 	is_fetching = true;
 
-	m_main_listener.bind([&](web::WebTask::Event* e) {
-		if (web::WebResponse* res = e->getValue())
+	auto cb = [&](web::WebResponse resVal) {
+        web::WebResponse* res = &resVal;
 		{
 			rl::utils::ScopedVar v(is_fetching, false);
 			rl::utils::ScopedFunc f(m_finished_fetching_cb);
@@ -153,7 +153,7 @@ void ListFetcher::getRandomNormalListLevel(GJDifficulty difficulty, geode::Resul
 		)
 		.post(GJ_LEVELS_URL);
 
-	m_main_listener.setFilter(req);
+	m_main_listener.spawn(req, cb);
 }
 
 void ListFetcher::getRandomDemonListLevel(geode::Result<level_pair_t>& result)
@@ -228,7 +228,7 @@ void ListFetcher::getRandomDemonListLevel(geode::Result<level_pair_t>& result)
 			)
 		);
 
-	m_main_listener.setFilter(req);
+	m_main_listener.spawn(req, cb);
 }
 
 void ListFetcher::getRandomChallengeListLevel(geode::Result<level_pair_t>& result)
@@ -303,7 +303,7 @@ void ListFetcher::getRandomChallengeListLevel(geode::Result<level_pair_t>& resul
 			)
 		);
 
-	m_main_listener.setFilter(req);
+	m_main_listener.spawn(req, cb);
 }
 
 void ListFetcher::getRandomGDListLevel(int listID, geode::Result<level_pair_t>& result)
@@ -387,7 +387,7 @@ void ListFetcher::getRandomGDListLevel(int listID, geode::Result<level_pair_t>& 
 		)
 		.post(GJ_LISTS_URL);
 
-	m_main_listener.setFilter(req);
+	m_main_listener.spawn(req, cb);
 }
 
 void ListFetcher::getLevelInfo(int levelID, geode::Result<level_pair_t>& result)
