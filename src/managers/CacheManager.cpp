@@ -3,7 +3,7 @@
 #include <fstream>
 
 CacheManager::CacheManager()
-	: m_cache_filepath(geode::Mod::get()->getSaveDir() / "cache.json")
+	: m_cache_filepath(std::filesystem::path(geode::Mod::get()->getSaveDir()) / "cache.json")
 {
 	auto on_read_file_fail = [&] {
 		std::ofstream cacheFileWrite{ m_cache_filepath };
