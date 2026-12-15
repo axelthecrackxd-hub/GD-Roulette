@@ -63,7 +63,6 @@ target_precompile_headers(${PROJECT_NAME} PRIVATE
     <Geode/Geode.hpp>
     <cocos2d.h>
     <Geode/cocos/extensions/GUI/CCControlExtension/CCScale9Sprite.h>
-    <DS_Dictionary.h>
 )
 
 # Get needed modules
