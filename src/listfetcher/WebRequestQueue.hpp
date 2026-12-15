@@ -14,7 +14,7 @@ class WebRequestQueue : public SingletonBase<WebRequestQueue>
 public:
 	struct Request
 	{
-		geode::utils::web::WebTask webTask;
+		int webTask;
 		std::function<void(geode::utils::web::WebResponse*)> callback;
 	};
 
