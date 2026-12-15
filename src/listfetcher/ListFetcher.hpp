@@ -85,5 +85,5 @@ private:
 	
 	std::function<void()> m_finished_fetching_cb;
 
-	geode::EventListener<geode::utils::web::WebTask> m_main_listener;
+	geode::async::TaskHolder<geode::utils::web::WebResponse> m_main_listener;
 };
