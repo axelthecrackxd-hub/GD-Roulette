@@ -62,7 +62,7 @@ void BaseCustomAlertLayer::createTitle(std::string text, float separatorScale, f
 }
 
 // overriden because clicking space crashes the game
-void BaseCustomAlertLayer::keyDown(enumKeyCodes key)
+void BaseCustomAlertLayer::keyDown(enumKeyCodes key, double p1)
 {
 	if (key == enumKeyCodes::KEY_Escape)
 		onClose(nullptr);
