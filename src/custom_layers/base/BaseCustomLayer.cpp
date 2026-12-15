@@ -51,7 +51,7 @@ bool BaseCustomLayer::init(const char* cornerSpriteName)
 }
 
 // overriden because clicking space crashes the game
-void BaseCustomLayer::keyDown(enumKeyCodes key)
+void BaseCustomLayer::keyDown(enumKeyCodes key, double p1)
 {
 	if (key == enumKeyCodes::KEY_Escape)
 		onClose(nullptr);
