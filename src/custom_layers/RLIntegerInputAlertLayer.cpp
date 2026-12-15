@@ -126,7 +126,7 @@ void RLIntegerInputAlertLayer::onClose(CCObject*)
 	this->removeFromParentAndCleanup(true);
 }
 
-void RLIntegerInputAlertLayer::keyDown(enumKeyCodes key)
+void RLIntegerInputAlertLayer::keyDown(cocos2d::enumKeyCodes key, double p1)
 {
 	if (key == enumKeyCodes::KEY_Escape || key == enumKeyCodes::KEY_Enter)
 		onClose(nullptr);
