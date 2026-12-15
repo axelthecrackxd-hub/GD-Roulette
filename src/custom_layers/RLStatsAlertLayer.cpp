@@ -65,7 +65,7 @@ bool RLStatsAlertLayer::init(const GameState& gs)
 			gs.totalAttempts,
 			rl::utils::formatTime(gs.playTime)
 		),
-		"chatFont.fnt", 1.f, 350.f, { .5f, .5f }, 20.f, false
+		"chatFont.fnt", 1.f, 350.f, { .5f, .5f }, 20.f, false, 0
 	);
 	statsText->setPosition({ winSize.width / 2.f, (winSize.height / 2.f) + 5.f });
 	statsText->setID("stats-text");
