@@ -1,7 +1,7 @@
 {
-	"geode": "4.10.0",
+	"geode": "6.1.0",
 	"gd": {
-		"win": "2.2074",
+		"win": "2.2091",
 		"android": "2.2074",
 		"mac": "2.2074",
 		"ios": "2.2074"
@@ -12,12 +12,12 @@
 	"developer": "SpaghettDev",
 	"description": "An in-game level roulette.",
 	"links": {
-		"community": "https://discord.gg/3bShQb6Jz3",
-		"source": "https://github.com/SpaghettDev/GD-Roulette"
+		"community": "https://discord.gg",
+		"source": "https://github.com"
 	},
 	"issues": {
 		"info": "Report any bugs/suggestions here.",
-		"url": "https://github.com/SpaghettDev/GD-Roulette/issues"
+		"url": "https://github.com"
 	},
 	"resources": {
 		"sprites": [
@@ -30,11 +30,7 @@
 		}
 	},
 	"dependencies": {
-		"geode.node-ids": ">=v1.17.0",
-		"alphalaneous.pages_api": {
-			"version": ">=v1.4.1",
-			"importance": "suggested"
-		}
+		"geode.node-ids": ">=v1.17.0"
 	},
 	"tags": [
 		"interface", "online", "content"
