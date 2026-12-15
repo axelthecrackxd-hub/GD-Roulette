@@ -29,7 +29,7 @@ public:
 	void onDemonButton(cocos2d::CCObject*);
 
 	virtual void onClose(cocos2d::CCObject*) override;
-	void keyDown(cocos2d::enumKeyCodes) override;
+	void keyDown(cocos2d::enumKeyCodes,  double) override;
 	void registerWithTouchDispatcher() override;
 
 private:
