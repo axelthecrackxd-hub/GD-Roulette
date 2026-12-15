@@ -59,6 +59,12 @@ endif()
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 setup_geode_mod(${PROJECT_NAME})
+target_precompile_headers(${PROJECT_NAME} PRIVATE
+    <Geode/Geode.hpp>
+    <cocos2d.h>
+    <Geode/cocos/extensions/GUI/CCControlExtension/CCScale9Sprite.h>
+    <DS_Dictionary.h>
+)
 
 # Get needed modules
 include(cmake/git.cmake)
