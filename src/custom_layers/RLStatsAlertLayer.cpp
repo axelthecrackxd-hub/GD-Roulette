@@ -156,7 +156,7 @@ void RLStatsAlertLayer::onClose(CCObject*)
 	this->removeFromParentAndCleanup(true);
 }
 
-void RLStatsAlertLayer::keyDown(enumKeyCodes key)
+void RLStatsAlertLayer::keyDown(enumKeyCodes key, double p1)
 {
 	if (key == enumKeyCodes::KEY_Escape || key == enumKeyCodes::KEY_Enter)
 		onClose(nullptr);
