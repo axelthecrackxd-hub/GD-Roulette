@@ -1,4 +1,5 @@
 #include "BaseCustomAlertLayer.hpp"
+#include <cocos2d.h>
 
 using namespace geode::prelude;
 
