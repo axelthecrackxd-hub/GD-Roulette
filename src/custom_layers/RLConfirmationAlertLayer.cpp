@@ -40,7 +40,7 @@ bool RLConfirmationAlertLayer::init(const RLConfirmationData& cli)
 	titleText->setScale(.9f);
 	m_buttonMenu->addChild(titleText);
 
-	auto textText = TextArea::create(m_cli.text.data(), "chatFont.fnt", 1.f, 190.f, { .5f, .5f }, 20.f, false);
+	auto textText = TextArea::create(m_cli.text.data(), "chatFont.fnt", 1.f, 190.f, { .5f, .5f }, 20.f, false, 0);
 	textText->setPosition({ .0f, 4.f });
 	textText->setID("text-area");
 	m_buttonMenu->addChild(textText);
