@@ -13,5 +13,5 @@ public:
 	void onLevelsPlayedButton(cocos2d::CCObject*);
 
 	void onClose(cocos2d::CCObject*) override;
-	void keyDown(cocos2d::enumKeyCodes) override;
+	void keyDown(cocos2d::enumKeyCodes, double) override;
 };
