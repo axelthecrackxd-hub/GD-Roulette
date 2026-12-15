@@ -111,7 +111,7 @@ void RLDifficultySelectAlertLayer::onDemonButton(CCObject* sender)
 	static_cast<CCMenuItemSpriteExtra*>(sender)->setColor({ 255, 255, 255 });
 }
 
-void RLDifficultySelectAlertLayer::keyDown(enumKeyCodes key)
+void RLDifficultySelectAlertLayer::keyDown(enumKeyCodes key, double p1)
 {
 	if (key == enumKeyCodes::KEY_Escape)
 		onClose(nullptr);
