@@ -128,7 +128,7 @@ namespace DataManager
 
 		GameState writeGameStateSafe(bool force_clean = false)
 		{
-			static const auto SAVE_DATA_DIR = geode::Mod::get()->getSaveDir();
+			static const std::filesystem::path SAVE_DATA_DIR(geode::Mod::get()->getSaveDir().string());
 
 			GameState fromDisk{};
 			std::size_t vecSize;
