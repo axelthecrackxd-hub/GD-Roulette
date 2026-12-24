@@ -119,17 +119,141 @@ void ListFetcher::getRandomDemonListLevel(geode::Result<level_pair_t>& result)
 	m_finished_fetching_cb();
 }
 
-void ListFetcher::getRandomChallengeListLevel(geode::Result<level_pair_t>& result)
-{
-	result = geode::Err("Challenge list disabled.");
-	m_finished_fetching_cb();
-}
-
-void ListFetcher::getRandomGDListLevel(int listID, geode::Result<level_pair_t>& result)
+void ListFetcher::getRandomDemonListLevel(geode::Result<level_pair_t>& result)
 {
 	is_fetching = true;
 
-	if (m_cached_gd_list_id == listID && m_cached_gd_list_level_ids.size() != 0)
+	auto cb = [&](web::WebResponse resVal) {
+		web::WebResponse* res = &resVal;
+		{
+			rl::utils::ScopedVar v(is_fetching, false);
+			rl::utils::ScopedFunc f(m_finished_fetching_cb);
+
+			const auto& respStr = res->json();
+
+			if (respStr.isErr())
+			{
+				result = geode::Err(fmt::format("Pointercrate API returned an invalid response ({}). Try again later.", respStr.unwrapErr()));
+
+				return;
+			}
+
+			const auto& jsonResp = respStr.unwrap();
+
+			if (jsonResp.isNull() || !jsonResp.isArray())
+			{
+				result = geode::Err("Pointercrate API returned null or non-array. Try again later.");
+
+				return;
+			}
+
+			const auto array = jsonResp.asArray().unwrap();
+
+			std::uint16_t randomIndex;
+			std::uint8_t iter = 0;
+			do {
+				randomIndex = rl::utils::randomNumber(0, array.size() - 1);
+				iter++;
+			} while (array[randomIndex]["level_id"].isNull() && iter < 100);
+
+			int levelID = array[randomIndex].template get<int>("level_id").unwrapOr(-1);
+			if (levelID == -1)
+			{
+				result = geode::Err("Pointercrate API returned non-number 'level_id'. Contact developer to fix this.");
+
+				return;
+			}
+
+			// prevent is_fetching to be set to false
+			v.engage(false);
+			f.engage(false);
+
+			getLevelInfo(levelID, result);
+		}
+	};
+
+	auto req = web::WebRequest()
+		.get(
+			fmt::format(
+				"{}/?limit=100&after={}",
+				DEMONLIST_URL,
+				rl::utils::randomNumber(
+					0,
+					rl::constants::list_fetcher::DEMON_LIST_MAX_PAGE
+				)
+			)
+		);
+
+	m_main_listener.spawn(std::move(req), cb);
+}
+
+void ListFetcher::getRandomChallengeListLevel(geode::Result<level_pair_t>& result)
+{
+	is_fetching = true;
+
+	auto cb = [&](web::WebResponse resVal) {
+		web::WebResponse* res = &resVal;
+		{
+			rl::utils::ScopedVar v(is_fetching, false);
+			rl::utils::ScopedFunc f(m_finished_fetching_cb);
+
+			const auto& resp = res->json();
+
+			if (resp.isErr())
+			{
+				result = geode::Err(fmt::format("Challenge List API returned an invalid response ({}). Try again later.", resp.unwrapErr()));
+
+				return;
+			}
+
+			const auto& jsonResp = resp.unwrap();
+
+			if (jsonResp.isNull() || !jsonResp.isArray())
+			{
+				result = geode::Err("Challenge List API returned null or non-array. Try again later.");
+
+				return;
+			}
+
+			const auto& array = jsonResp.asArray().unwrap();
+
+			std::uint16_t randomIndex;
+			std::uint8_t iter = 0;
+			do {
+				randomIndex = rl::utils::randomNumber(0, array.size() - 1);
+				iter++;
+			} while (array[randomIndex]["level_id"].isNull() && iter < 100);
+
+			int levelID = array[randomIndex].template get<int>("level_id").unwrapOr(-1);
+			if (levelID == -1)
+			{
+				result = geode::Err("Challenge List API returned non-number 'level_id'. Contact developer to fix this.");
+
+				return;
+			}
+
+			// prevent is_fetching to be set to false
+			v.engage(false);
+			f.engage(false);
+
+			getLevelInfo(levelID, result);
+		}
+	};
+
+	auto req = web::WebRequest()
+		.get(
+			fmt::format(
+				"{}/?limit=100&after={}",
+				CHALLENGELIST_URL,
+				rl::utils::randomNumber(
+					0,
+					rl::constants::list_fetcher::CHALLENGE_LIST_MAX_PAGE
+				)
+			)
+		);
+
+	m_main_listener.spawn(std::move(req), cb);
+}
 		return getLevelInfo(
 			std::stoi(
 				m_cached_gd_list_level_ids[
