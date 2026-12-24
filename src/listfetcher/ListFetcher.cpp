@@ -110,7 +110,7 @@ void ListFetcher::getRandomNormalListLevel(GJDifficulty difficulty, geode::Resul
 		)
 		.post(std::string(GJ_LEVELS_URL));
 
-	m_main_listener.spawn(req, cb);
+	m_main_listener.spawn(std::move(req), cb);
 }
 
 void ListFetcher::getRandomDemonListLevel(geode::Result<level_pair_t>& result)
@@ -199,7 +199,7 @@ void ListFetcher::getRandomGDListLevel(int listID, geode::Result<level_pair_t>& 
 		)
 		.post(std::string(GJ_LISTS_URL));
 
-	m_main_listener.spawn(req, cb);
+	m_main_listener.spawn(std::move(req), cb);
 }
 
 void ListFetcher::getLevelInfo(int levelID, geode::Result<level_pair_t>& result)
@@ -261,8 +261,8 @@ void ListFetcher::getLevelInfo(int levelID, geode::Result<level_pair_t>& result)
 			fmt::format("secret={}&type={}&str={}", GJ_SECRET, 0, levelID)
 		)
 		.post(std::string(GJ_LEVELS_URL));
+	m_main_listener.spawn(std::move(req), cb);
 
-	m_main_listener.spawn(req, cb);
 }
 
 void ListFetcher::setFinishedFetchingCallback(std::function<void()>&& cb)
