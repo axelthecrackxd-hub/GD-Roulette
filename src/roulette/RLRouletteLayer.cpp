@@ -487,7 +487,7 @@ bool RLRouletteLayer::init()
 	auto errorReasonText = TextArea::create(
 		"ErrorReason",
 		"chatFont.fnt",
-		1.f, 300.f, { .5f, .5f }, 20.f, false
+		1.f, 300.f, { .5f, .5f }, 20.f, false, 0
 	);
 	errorReasonText->setPosition({ .0f, 15.f });
 	errorReasonText->setID("reason-label");
