@@ -6,11 +6,11 @@
 		"mac": "2.2074",
 		"ios": "2.2074"
 	},
-	"version": "v4.0.5",
-	"id": "spaghettdev.gd-roulette",
-	"name": "GD-Roulette",
-	"developer": "SpaghettDev",
-	"description": "An in-game level roulette.",
+	"version": "v4.0.6",
+	"id": "axelthecrackxd.gd-roulette",
+	"name": "GD-Roulette (2.2091 Port)",
+	"developers": ["SpaghettDev", "axelthecrackxd"],
+	"description": "An in-game level roulette, ported to GD 2.2091.",
 	"links": {
 		"community": "https://discord.gg",
 		"source": "https://github.com"
