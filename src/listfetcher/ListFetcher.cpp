@@ -254,6 +254,12 @@ void ListFetcher::getRandomChallengeListLevel(geode::Result<level_pair_t>& resul
 
 	m_main_listener.spawn(std::move(req), cb);
 }
+
+void ListFetcher::getRandomGDListLevel(int listID, geode::Result<level_pair_t>& result)
+{
+	is_fetching = true;
+
+	if (m_cached_gd_list_id == listID && m_cached_gd_list_level_ids.size() != 0)
 		return getLevelInfo(
 			std::stoi(
 				m_cached_gd_list_level_ids[
